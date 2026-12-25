@@ -1,0 +1,215 @@
+{
+ "machine": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz, 16 threads, Linux 7.3.9-76070309-generic",
+ "node": "v26.13.1",
+ "rounds": 3,
+ "results": {
+  "start to first answer (ms)": {
+   "node": 106.9,
+   "blood": 5.7,
+   "all": {
+    "node": [
+     106.9,
+     106.8,
+     108.8
+    ],
+    "blood": [
+     5.2,
+     10.2,
+     5.7
+    ]
+   }
+  },
+  "memory at rest (MB)": {
+   "node": 53.7,
+   "blood": 4.7,
+   "all": {
+    "node": [
+     56.4,
+     53.7,
+     53.4
+    ],
+    "blood": [
+     4.7,
+     4.5,
+     4.7
+    ]
+   }
+  },
+  "memory after 31,000 requests (MB)": {
+   "node": 155.3,
+   "blood": 6.3,
+   "all": {
+    "node": [
+     155.3,
+     164.7,
+     144.1
+    ],
+    "blood": [
+     6.4,
+     6.2,
+     6.3
+    ]
+   }
+  },
+  "processor at rest (ms per second)": {
+   "node": 0,
+   "blood": 0,
+   "all": {
+    "node": [
+     0,
+     0,
+     0
+    ],
+    "blood": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "app.js, 16 clients (requests/s)": {
+   "node": 18165.6,
+   "blood": 57201,
+   "all": {
+    "node": [
+     17560.7,
+     18204.6,
+     18165.6
+    ],
+    "blood": [
+     57201,
+     60302.3,
+     57114.6
+    ]
+   }
+  },
+  "app.js, slowest 1% (ms)": {
+   "node": 2.7,
+   "blood": 0.7,
+   "all": {
+    "node": [
+     2.8,
+     2.6,
+     2.7
+    ],
+    "blood": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "app.js, processor per request (µs)": {
+   "node": 94,
+   "blood": 16.5,
+   "all": {
+    "node": [
+     94.5,
+     91.5,
+     94
+    ],
+    "blood": [
+     16.5,
+     16.5,
+     16.5
+    ]
+   }
+  },
+  "list of 200 files (requests/s)": {
+   "node": 815.4,
+   "blood": 3362.9,
+   "all": {
+    "node": [
+     815.4,
+     804.6,
+     848
+    ],
+    "blood": [
+     3362.9,
+     3277.9,
+     3441.5
+    ]
+   }
+  },
+  "list of 200 files, processor per request (µs)": {
+   "node": 2345,
+   "blood": 295,
+   "all": {
+    "node": [
+     2345,
+     2375,
+     2265
+    ],
+    "blood": [
+     295,
+     300,
+     295
+    ]
+   }
+  },
+  "desktop state (requests/s)": {
+   "node": 622.6,
+   "blood": 5008.2,
+   "all": {
+    "node": [
+     616,
+     622.6,
+     652.4
+    ],
+    "blood": [
+     4928.1,
+     5008.2,
+     5157.8
+    ]
+   }
+  },
+  "one client, small answer (requests/s)": {
+   "node": 28239.5,
+   "blood": 54786.8,
+   "all": {
+    "node": [
+     28239.5,
+     29145,
+     27541.3
+    ],
+    "blood": [
+     51963.3,
+     55415.3,
+     54786.8
+    ]
+   }
+  },
+  "terminal output (MB/s)": {
+   "node": 40.3,
+   "blood": 109.2,
+   "all": {
+    "node": [
+     41.1,
+     38.6,
+     40.3
+    ],
+    "blood": [
+     107.3,
+     113.5,
+     109.2
+    ]
+   }
+  },
+  "processor for 60 MB of terminal (ms)": {
+   "node": 1660,
+   "blood": 460,
+   "all": {
+    "node": [
+     1600,
+     1700,
+     1660
+    ],
+    "blood": [
+     470,
+     450,
+     460
+    ]
+   }
+  }
+ }
+}
