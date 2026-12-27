@@ -264,7 +264,7 @@ fn Desk.spawn(mut d: Desk, by: str, shared: bool, title: str, program: Option<La
     let run = match program { .Some(l) => l.clone(), .None => Launch { program: shell_path(), args: [] } }
     let options = pty.SpawnOptions {
         cwd: d.root.clone(),
-        env: pty.EnvPolicy.Overlay([("TERM", "xterm-256color"), ("COLORTERM", "truecolor")]),
+        env: pty.EnvPolicy.Overlay { set: [("TERM", "xterm-256color"), ("COLORTERM", "truecolor")] },
         size: pty.WinSize.new(26, 90),
     }
     let p = try { pty.Pty.spawn(run.program, run.args, options)? } catch { std.sys.IoError { .. } => fail oops(500, "Could not start ${run.program}") }
