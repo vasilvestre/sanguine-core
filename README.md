@@ -16,6 +16,14 @@ Put the program in your `PATH`, or in the `bin/` folder of Sanguine. `npm start`
 
 To start it without npm: `SANGUINE_HOME=/path/to/sanguine ./sanguine-core ~/my-project`.
 
+### For agents
+
+`sanguine-core --mcp` gives an agent its seat at the desktop, in place of `node server/mcp.mjs`. `SANGUINE_AGENT` is its name, and `SANGUINE_WORKSPACE` the folder, the current one by default:
+
+```sh
+claude mcp add sanguine -e SANGUINE_AGENT=claude -- sanguine-core --mcp
+```
+
 ## Compared with Node
 
 | | Node | Blood | |
@@ -42,8 +50,9 @@ What these figures do not say:
 
 ## What still runs on Node
 
-- **The Store.** It downloads and installs programs, and Blood's TLS is not audited yet. It runs as a separate process, started the first time you open it.
-- **The bridge to the agents** (`mcp.mjs`), which Claude and OpenCode start themselves.
+The rule is Blood wherever it can do the job. This is not all Blood yet:
+
+- **The Store**, on purpose: it downloads and installs programs, and Blood's TLS has had no audit yet. It runs as a separate process, started the first time you open it.
 - **Some SQL.** Queries go to Blood's SQLite first. When it refuses one (`WITH RECURSIVE`, for example), Node's answers instead.
 
 Without Node, the desktop, files, terminals, journal, notes and ordinary queries work; the Store says what is missing.
@@ -58,6 +67,7 @@ One process, one thread, one loop that waits for the system to say what is ready
 | `server.blood` | Requests, access checks, live link with the browser |
 | `desk.blood` | Windows, terminals, journal, commands typed by agents |
 | `engines.blood` | Notes, Store and SQLite processes |
+| `mcp.blood` | The bridge to the agents (`--mcp`) |
 | `files.blood`, `apps.blood`, `terms.blood`, `sql.blood` | One subject each |
 
 When a browser falls behind, the program writing to the terminal waits for it. After five seconds the browser is disconnected and reconnects by itself.

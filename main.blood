@@ -106,7 +106,7 @@ fn Desk.shut(move d: Desk) needs { Os } {
     std.sys.Poll.close(mut poller) ?? ()
 }
 
-fn usage() -> str { "usage: sanguine-core [FOLDER]\n  SANGUINE_HOME   Sanguine's own folder (public/, apps/, node_modules/)\n  PORT            7373 by default\n" }
+fn usage() -> str { "usage: sanguine-core [FOLDER]\n       sanguine-core --mcp   gives an agent its seat, in the folder it runs in or SANGUINE_WORKSPACE\n  SANGUINE_HOME   Sanguine's own folder (public/, apps/, node_modules/)\n  PORT            7373 by default\n" }
 
 fn serve(folder: str) -> u8 needs { Os, std.sys.Signals, std.sys.Random } fails { std.sys.IoError, std.os.Errno } {
     let root = std.sys.Fs.resolve(folder)?
@@ -168,6 +168,12 @@ fn write_private(p: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError
 }
 
 pub fn main() -> u8 {
+    let bridge = provide { std.sys.Host, std.tasks.PoolTasks } {
+        let asked = (std.os.args().get_view(0) ?? "") == "--mcp"
+        if asked { std.sys.Process.ignore_sigpipe(); mcp() }
+        asked
+    }
+    if bridge { return 0 }
     provide { std.sys.Host, pty.PtySys, std.os.Libc } {
         let args = std.os.args()
         let first = if args.is_empty() { "." } else { args[0].clone() }
