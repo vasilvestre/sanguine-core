@@ -61,3 +61,9 @@ test "a full path of the workspace is the same file" {
     assert from_root("/desk", "/desktop/x") == "/desktop/x"
     assert is_image("a/B.PNG") && !is_image("png")
 }
+
+test "an agent is told what each tool wants" {
+    let given = std.json.Value.parse("{\"command\":\"ls\",\"wait\":3}") ?? std.json.Value.Null
+    assert (try { checked("term_run", "command terminal? wait#?", given)?.encode() } catch { Oops { message, .. } => message }) == "{\"command\":\"ls\",\"wait\":3}"
+    assert (try { checked("term_read", "terminal lines#?", given)?.encode() } catch { Oops { message, .. } => message }).contains("terminal must be a string")
+}
