@@ -67,10 +67,10 @@ When a browser falls behind, the program writing to the terminal waits for it. A
 ```sh
 blood test
 cd /path/to/sanguine
-SANGUINE_CORE=/path/to/sanguine-core/sanguine-core node --test test/run.mjs test/store.mjs test/blood.mjs
+SANGUINE_CORE=/path/to/sanguine-core/sanguine-core node --test test/run.mjs test/windows.mjs test/store.mjs test/blood.mjs
 ```
 
-`run.mjs` and `store.mjs` are Sanguine's own tests, the same for both servers.
+`run.mjs`, `windows.mjs` and `store.mjs` are Sanguine's own tests, the same for both servers.
 
 ## Limits
 
