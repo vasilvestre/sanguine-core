@@ -6,7 +6,7 @@ The server of [Sanguine](https://github.com/vasilvestre/sanguine), a browser des
 
 ## Use it
 
-You need Linux and Blood 0.0.25.
+You need Linux and Blood 0.0.26.
 
 ```sh
 blood build core.main -o sanguine-core
@@ -86,6 +86,6 @@ SANGUINE_CORE=/path/to/sanguine-core/sanguine-core node --test test/run.mjs test
 
 - Linux only for now: it reads `/proc` to know whether a command has ended. It has not been built on macOS.
 - Requests without a `Content-Length` are refused. Browsers always send one here.
-- Blood is young. This is pinned to 0.0.25.
+- Blood is young. This is pinned to 0.0.26.
 
 MIT license.
